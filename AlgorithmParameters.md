@@ -8,27 +8,27 @@ LibSVM can be used as a standard classifier in NER or classification mode. Proba
 
 The full range of parameters are supported, which can be specified in the "algorithmParameters" field as a space-separated flagged sequence, as described in the LibSVM documentation:
 
-&nbsp;&nbsp;**-s svm_type : set type of SVM (default 0)**<br>
-&nbsp;&nbsp;&nbsp;&nbsp;0 -- C-SVC<br>
-&nbsp;&nbsp;&nbsp;&nbsp;1 -- nu-SVC<br>
-&nbsp;&nbsp;&nbsp;&nbsp;2 -- one-class SVM<br>
-&nbsp;&nbsp;&nbsp;&nbsp;3 -- epsilon-SVR<br>
-&nbsp;&nbsp;&nbsp;&nbsp;4 -- nu-SVR<br>
-&nbsp;&nbsp;**-t kernel_type : set type of kernel function (default 2)**<br>
-&nbsp;&nbsp;&nbsp;&nbsp;0 -- linear: u'*v<br>
-&nbsp;&nbsp;&nbsp;&nbsp;1 -- polynomial: (gamma*u'*v + coef0)^degree<br>
-&nbsp;&nbsp;&nbsp;&nbsp;2 -- radial basis function: exp(-gamma*|u-v|^2)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;3 -- sigmoid: tanh(gamma*u'*v + coef0)<br>
-&nbsp;&nbsp;**-d degree : set degree in kernel function (default 3)**<br>
-&nbsp;&nbsp;**-g gamma : set gamma in kernel function (default 1/num_features)**<br>
-&nbsp;&nbsp;**-r coef0 : set coef0 in kernel function (default 0)**<br>
-&nbsp;&nbsp;**-c cost : set the parameter C of C-SVC, epsilon-SVR, and nu-SVR (default 1)**<br>
-&nbsp;&nbsp;**-n nu : set the parameter nu of nu-SVC, one-class SVM, and nu-SVR (default 0.5)**<br>
-&nbsp;&nbsp;**-p epsilon : set the epsilon in loss function of epsilon-SVR (default 0.1)**<br>
-&nbsp;&nbsp;**-m cachesize : set cache memory size in MB (default 100)**<br>
-&nbsp;&nbsp;**-e epsilon : set tolerance of termination criterion (default 0.001)**<br>
-&nbsp;&nbsp;**-h shrinking: whether to use the shrinking heuristics, 0 or 1 (default 1)**<br>
-&nbsp;&nbsp;**-b probability_estimates: whether to train a SVC or SVR model for probability estimates, 0 or 1 (default 0)**<br>
+&nbsp;&nbsp;-s svm_type : set type of SVM (default 0)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_0 -- C-SVC_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_1 -- nu-SVC_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_2 -- one-class SVM_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_3 -- epsilon-SVR_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_4 -- nu-SVR_<br>
+&nbsp;&nbsp;-t kernel_type : set type of kernel function (default 2)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_0 -- linear: u'*v_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_1 -- polynomial: (gamma*u'*v + coef0)^degree_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_2 -- radial basis function: exp(-gamma*|u-v|^2)_<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_3 -- sigmoid: tanh(gamma*u'*v + coef0)_<br>
+&nbsp;&nbsp;-d degree : set degree in kernel function (default 3)<br>
+&nbsp;&nbsp;-g gamma : set gamma in kernel function (default 1/num_features)<br>
+&nbsp;&nbsp;-r coef0 : set coef0 in kernel function (default 0)<br>
+&nbsp;&nbsp;-c cost : set the parameter C of C-SVC, epsilon-SVR, and nu-SVR (default 1)<br>
+&nbsp;&nbsp;-n nu : set the parameter nu of nu-SVC, one-class SVM, and nu-SVR (default 0.5)<br>
+&nbsp;&nbsp;-p epsilon : set the epsilon in loss function of epsilon-SVR (default 0.1)<br>
+&nbsp;&nbsp;-m cachesize : set cache memory size in MB (default 100)<br>
+&nbsp;&nbsp;-e epsilon : set tolerance of termination criterion (default 0.001)<br>
+&nbsp;&nbsp;-h shrinking: whether to use the shrinking heuristics, 0 or 1 (default 1)<br>
+&nbsp;&nbsp;-b probability_estimates: whether to train a SVC or SVR model for probability estimates, 0 or 1 (default 0)<br>
 &nbsp;&nbsp;**-wi weight: set the parameter C of class i to weight*C, for C-SVC (default 1)**<br>
 
 ### More on weights
