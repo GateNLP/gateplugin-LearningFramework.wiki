@@ -8,30 +8,32 @@ LibSVM can be used as a standard classifier in NER or classification mode. Proba
 
 The full range of parameters are supported, which can be specified in the "algorithmParameters" field as a space-separated flagged sequence, as described in the LibSVM documentation:
 
-&nbsp;-s svm_type : set type of SVM (default 0)
-&nbsp;&nbsp;0 -- C-SVC
-&nbsp;&nbsp;1 -- nu-SVC
-&nbsp;&nbsp;2 -- one-class SVM
-&nbsp;&nbsp;3 -- epsilon-SVR
-&nbsp;&nbsp;4 -- nu-SVR
-&nbsp;-t kernel_type : set type of kernel function (default 2)
-&nbsp;&nbsp;0 -- linear: u'*v
-&nbsp;&nbsp;1 -- polynomial: (gamma*u'*v + coef0)^degree
-&nbsp;&nbsp;2 -- radial basis function: exp(-gamma*|u-v|^2)
-&nbsp;&nbsp;3 -- sigmoid: tanh(gamma*u'*v + coef0)
-&nbsp;-d degree : set degree in kernel function (default 3)
-&nbsp;-g gamma : set gamma in kernel function (default 1/num_features)
-&nbsp;-r coef0 : set coef0 in kernel function (default 0)
-&nbsp;-c cost : set the parameter C of C-SVC, epsilon-SVR, and nu-SVR (default 1)
-&nbsp;-n nu : set the parameter nu of nu-SVC, one-class SVM, and nu-SVR (default 0.5)
-&nbsp;-p epsilon : set the epsilon in loss function of epsilon-SVR (default 0.1)
-&nbsp;-m cachesize : set cache memory size in MB (default 100)
-&nbsp;-e epsilon : set tolerance of termination criterion (default 0.001)
-&nbsp;-h shrinking: whether to use the shrinking heuristics, 0 or 1 (default 1)
-&nbsp;-b probability_estimates: whether to train a SVC or SVR model for probability estimates, 0 or 1 (default 0)
-&nbsp;-wi weight: set the parameter C of class i to weight*C, for C-SVC (default 1)
+&nbsp;-s svm_type : set type of SVM (default 0)<br>
+&nbsp;&nbsp;0 -- C-SVC<br>
+&nbsp;&nbsp;1 -- nu-SVC<br>
+&nbsp;&nbsp;2 -- one-class SVM<br>
+&nbsp;&nbsp;3 -- epsilon-SVR<br>
+&nbsp;&nbsp;4 -- nu-SVR<br>
+&nbsp;-t kernel_type : set type of kernel function (default 2)<br>
+&nbsp;&nbsp;0 -- linear: u'*v<br>
+&nbsp;&nbsp;1 -- polynomial: (gamma*u'*v + coef0)^degree<br>
+&nbsp;&nbsp;2 -- radial basis function: exp(-gamma*|u-v|^2)<br>
+&nbsp;&nbsp;3 -- sigmoid: tanh(gamma*u'*v + coef0)<br>
+&nbsp;-d degree : set degree in kernel function (default 3)<br>
+&nbsp;-g gamma : set gamma in kernel function (default 1/num_features)<br>
+&nbsp;-r coef0 : set coef0 in kernel function (default 0)<br>
+&nbsp;-c cost : set the parameter C of C-SVC, epsilon-SVR, and nu-SVR (default 1)<br>
+&nbsp;-n nu : set the parameter nu of nu-SVC, one-class SVM, and nu-SVR (default 0.5)<br>
+&nbsp;-p epsilon : set the epsilon in loss function of epsilon-SVR (default 0.1)<br>
+&nbsp;-m cachesize : set cache memory size in MB (default 100)<br>
+&nbsp;-e epsilon : set tolerance of termination criterion (default 0.001)<br>
+&nbsp;-h shrinking: whether to use the shrinking heuristics, 0 or 1 (default 1)<br>
+&nbsp;-b probability_estimates: whether to train a SVC or SVR model for probability estimates, 0 or 1 (default 0)<br>
+&nbsp;-wi weight: set the parameter C of class i to weight*C, for C-SVC (default 1)<br>
 
-More on weights--set weights for example like so: "-w0 1 -w1 2.5 -w2 2.5 -w3 4". Assign them assuming classes are in alphabetical/natural order. Weight assignments will be fed back to the logger so you can check them. If you assign the wrong number of weights for your classes, all the weights will be rejected. It's your responsibility to know how many classes you have in your training corpus.
+### More on weights
+
+Set weights for example like so: "-w0 1 -w1 2.5 -w2 2.5 -w3 4". Assign them assuming classes are in alphabetical/natural order. Weight assignments will be fed back to the logger so you can check them. If you assign the wrong number of weights for your classes, all the weights will be rejected. It's your responsibility to know how many classes you have in your training corpus.
 
 # Mallet CRF
 
