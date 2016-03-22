@@ -1,1 +1,1 @@
-Brought to you by the [GATE](gate.ac.uk) team
+Brought to you by the [GATE](http://gate.ac.uk) team
