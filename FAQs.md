@@ -1,4 +1,6 @@
-# I've been using the Batch Learning PR and am thinking of switching to the Learning Framework.
+# Frequently Asked Questions
+
+## I've been using the Batch Learning PR and am thinking of switching to the Learning Framework.
 
 The Learning Framework is similar in style to the Batch Learning PR, and offers many similar features, but also differs in some ways. If you are considering switching from using the Batch Learning PR, there are several ways in which you will find the new PR different, and will need to change your application:
 - Relation extraction is not explicitly supported, so in order to do this using the Learning Framework, you'd have to do more work to piece together the task from separate classification steps;
