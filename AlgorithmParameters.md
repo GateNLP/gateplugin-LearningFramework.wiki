@@ -29,7 +29,7 @@ The full range of parameters are supported, which can be specified in the "algor
 &nbsp;&nbsp;-e epsilon : set tolerance of termination criterion (default 0.001)<br>
 &nbsp;&nbsp;-h shrinking: whether to use the shrinking heuristics, 0 or 1 (default 1)<br>
 &nbsp;&nbsp;-b probability_estimates: whether to train a SVC or SVR model for probability estimates, 0 or 1 (default 0)<br>
-&nbsp;&nbsp;**-wi weight: set the parameter C of class i to weight*C, for C-SVC (default 1)**<br>
+&nbsp;&nbsp;-wi weight: set the parameter C of class i to weight*C, for C-SVC (default 1)<br>
 
 ### More on weights
 
