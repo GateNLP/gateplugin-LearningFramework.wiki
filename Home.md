@@ -8,4 +8,4 @@ As in the Batch Learning PR, the Learning Framework PR implements different task
 - Classification, which simply assigns a class to each instance annotation. For example, each sentence might be classified as positive or negative;
 - Sequence tagging, which finds mentions, such as locations or persons, within the text.
 
-[Get started here!](GettingStarted)
+Get started [here](GettingStarted)!
