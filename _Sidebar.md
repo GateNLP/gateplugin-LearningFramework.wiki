@@ -8,6 +8,7 @@
 &nbsp;&nbsp;[Apply Regression PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_ApplyRegression)<br>
 &nbsp;&nbsp;[Apply Sequence Tagging PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_ApplySequenceTagging)<br>
 &nbsp;&nbsp;[Export PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_Export)<br>
+&nbsp;&nbsp;[Evaluation](Evaluation)
 &nbsp;&nbsp;[Saved files](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/ModeFiles)<br>
 &nbsp;&nbsp;[Feature configuration files](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/FeatureConfigurationFiles)<br>
 &nbsp;&nbsp;[Application parameters](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/AlgorithmParameters)<br>
