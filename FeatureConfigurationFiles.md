@@ -2,13 +2,11 @@ The feature specification file is similar to the configuration file in the Batch
 
 Three feature types are specified; attributes, n-grams and attribute lists. Here is an example of an attribute specification, in which the string of token is used:
 
-<pre><code>
-<ATTRIBUTE>
-<TYPE>Token</TYPE>
-<FEATURE>string</FEATURE>
-<DATATYPE>nominal</DATATYPE>
-</ATTRIBUTE>
-</code></pre>
+    <ATTRIBUTE>
+    <TYPE>Token</TYPE>
+    <FEATURE>string</FEATURE>
+    <DATATYPE>nominal</DATATYPE>
+    </ATTRIBUTE>
 
 Attribute elements take features from annotations colocated with the instance, or typically, from the instance itself. Type and feature specify the annotation type and feature to use. Datatype specifies if the attribute is nominal or numeric. The string of token is clearly a nominal feature, whereas the length of token would be numeric. Note that nominal features expand the feature space much more than numeric ones, and string of token in particular is computationally expensive since it leads to a feature (dimension) being added for every unique string in the corpus. Category of token would be computationally cheaper.
 
