@@ -7,3 +7,4 @@
 &nbsp;&nbsp;[Apply Classification](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_ApplyClassification)<br>
 &nbsp;&nbsp;[Apply Regression](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_ApplyRegression)<br>
 &nbsp;&nbsp;[Apply Sequence Tagging](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_ApplySequenceTagging)<br>
+&nbsp;&nbsp;[Export](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_Export)<br>
