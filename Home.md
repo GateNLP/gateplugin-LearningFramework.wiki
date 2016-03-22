@@ -6,4 +6,6 @@ The Learning Framework is GATE's most recent machine learning plugin. It offers 
 
 As in the Batch Learning PR, the Learning Framework PR implements different task modes:
 - Classification, which simply assigns a class to each instance annotation. For example, each sentence might be classified as positive or negative;
-- Named entity recognition, which finds entity mentions, such as locations or persons, within the text.
+- Sequence tagging, which finds mentions, such as locations or persons, within the text.
+
+[Get started here!](GettingStarted)
