@@ -1,6 +1,6 @@
 [Home](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/)<br>
 [Getting started](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/GettingStarted)<br>
-[Using the plugin](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/Plugins)<br>
+[User guide](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/Plugins)<br>
 &nbsp;&nbsp;[Training Classification PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_TrainClassification)<br>
 &nbsp;&nbsp;[Training Regression PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_TrainRegression)<br>
 &nbsp;&nbsp;[Training Sequence Tagging PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_TrainSequenceTagging)<br>
