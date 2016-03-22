@@ -10,4 +10,4 @@
 &nbsp;&nbsp;[Export PR](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/LF_Export)<br>
 [Tutorial](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/Tutorial)<br>
 [FAQs](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/FAQs)<br>
-[Developer notes](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/Developers)<br>
+[Developer notes](https://github.com/GateNLP/gateplugin-LearningFramework/wiki/DeveloperDocumentation)<br>
