@@ -1,1 +1,1 @@
-# LF_TrainRegression Processing Resource
+# LF_ApplyRegression Processing Resource
