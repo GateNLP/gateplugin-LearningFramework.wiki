@@ -1,6 +1,6 @@
 # LF_ApplyClassification Processing Resource
 
-The classification training PR allows you to train a classifier suitable for problems such as language identification, genre identification, choosing which type to assign to named entities already located in the text and so forth. The PR has no init time parameters. Here are the runtime parameters:
+The classification application PR allows you to apply a classifier you already learned using the classification training PR. The PR has no init time parameters. Here are the runtime parameters:
 
 * algorithmParameters—At application time, this runtime parameter is a catch-all for various currently undocumented switches that don't warrant their own parameter.
 * confidenceThreshold—Although it's a better idea to tune your model appropriately, so it assigns the correct class, in some cases you might find it helpful to tweak performance by applying a threshold on the confidence, for example to make your classifier more or less conservative. The utility of this depends on the quality of the confidence score assigned by the algorithm you chose at training time.
