@@ -9,6 +9,6 @@ The Learning Framework implements different task modes:
 - Sequence tagging, which finds mentions, such as locations or persons, within the text;
 - Regression, which assigns a numerical target, and might be used to rank disambiguation candidates, for example.
 
-These are provided in separate processing resources (PRs), with separate PRs for training and application. The plugin also includes an export PR, allowing GATE to be used to prepare feature files from textual data that can then be exported and used outside of GATE.
+These are provided in separate processing resources (PRs), with separate PRs for training and application and evaluation plugins for classification and regression. The plugin also includes an export PR, allowing GATE to be used to prepare feature files from textual data that can then be exported and used outside of GATE.
 
 Get started [here](GettingStarted)!
