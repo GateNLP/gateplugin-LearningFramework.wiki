@@ -8,7 +8,7 @@ You'll need to have [GATE](http://gate.ac.uk) installed already, and create a di
 
 In the GATE GUI, you can indicate the directory in which you have stored the plugin in the Plugins Manager, in the Configuration tab. After applying, you will be able to load the plugin in the Installed Plugins tab.
 
-## Using the plugin
+## Overview of using the plugin
 
 To get started using machine learning in GATE, you need to decide which type of task you are interested in doing. Are you interested in finding things in the text, such as person names, or names of locations? If so, you are doing a named entity recognition task. If, however, you want to label each sentence, or each document, with some class (positive or negative would be common in sentiment analysis tasks), then you have a classification task. Examples for each task are provided below, but in this section, we'll cover the basic work flow.
 
