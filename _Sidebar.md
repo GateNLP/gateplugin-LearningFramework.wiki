@@ -7,7 +7,8 @@
 [Apply Regression PR](LF_ApplyRegression)<br>
 [Apply Sequence Tagging PR](LF_ApplySequenceTagging)<br>
 [Export PR](LF_Export)<br>
-[Evaluation](Evaluation)<br>
+[Evaluate Classification](LF_EvaluateClassification)<br>
+[Evaluate Regression](LF_EvaluateRegression)<br>
 [Saved files](ModeFiles)<br>
 [Feature configuration files](FeatureConfigurationFiles)<br>
 [Application parameters](AlgorithmParameters)<br>
