@@ -15,12 +15,12 @@ The classification training PR allows you to train a classifier suitable for pro
 
 Set your instance to the annotation type that you wish to classify, for example "Sentence". These annotations must already be present in the input annotation set. Features used in classification problems are commonly the words contained within it, as for example given in the simple feature specification below:
 
-<ML-CONFIG>
-
-<NGRAM>
-<NUMBER>1</NUMBER>
-<TYPE>Token</TYPE>
-<FEATURE>string</FEATURE>
-</NGRAM>
-
-</ML-CONFIG>
+    <ML-CONFIG>
+    
+    <NGRAM>
+    <NUMBER>1</NUMBER>
+    <TYPE>Token</TYPE>
+    <FEATURE>string</FEATURE>
+    </NGRAM>
+    
+    </ML-CONFIG>
