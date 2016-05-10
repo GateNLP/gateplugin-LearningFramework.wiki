@@ -1,6 +1,6 @@
 # Application Parameters
 
-New algorithms are frequently included in the Learning Framework. In this section, we detail the supported parameters for all included algorithms.
+New algorithms are frequently included in the Learning Framework, and we try to support their parameters. This section is a work in progress, but we give some information about the parameters available for you to use.
 
 ## LibSVM
 
@@ -47,10 +47,10 @@ A number of Mallet classification algorithms are integrated, and the following p
 
 ### Balanced Winnow
      
-&nbsp;epsilon (double, default 0.5)
-&nbsp;delta (double, default 0.1)
-&nbsp;max iterations (int, default 30)
-&nbsp;cooling rate (double, default 0.5)
+&nbsp;epsilon (double, default 0.5)<br>
+&nbsp;delta (double, default 0.1)<br>
+&nbsp;max iterations (int, default 30)<br>
+&nbsp;cooling rate (double, default 0.5)<br>
 
 ### C45:
 
@@ -66,8 +66,8 @@ These all take an array of constraints. This isn't currently supported.
 
 ### Max Ent:
 
-&nbsp;gaussian prior (double, a parameter to avoid overtraining. 1.0 is the default value.)
-&nbsp;max iterations (int. I have coded this in but it is possible that Mallet still doesn't use it.)
+&nbsp;gaussian prior (double, a parameter to avoid overtraining. 1.0 is the default value.)<br>
+&nbsp;max iterations (int. I have coded this in but it is possible that Mallet still doesn't use it.)<br>
 
 ### MC Max Ent:
 
@@ -77,13 +77,13 @@ The following configurations only are supported:
 
 OR
 
-&nbsp;gaussianPriorVariance (double)
-&nbsp;useMultiConditionalTraining (boolean)
+&nbsp;gaussianPriorVariance (double)<br>
+&nbsp;useMultiConditionalTraining (boolean)<br>
      
 OR
 
-&nbsp;hyperbolicPriorSlope (double)
-&nbsp;hyperbolicPriorSharpness (double)
+&nbsp;hyperbolicPriorSlope (double)<br>
+&nbsp;hyperbolicPriorSharpness (double)<br>
 
 OR no arguments.
 
@@ -93,9 +93,9 @@ These don't take any parameters.
 
 ### Winnow:
 
-&nbsp;a (double)
-&nbsp;b (double)
-&nbsp;nfact (double, optional)
+&nbsp;a (double)<br>
+&nbsp;b (double)<br>
+&nbsp;nfact (double, optional)<br>
 
 # Weka Classification Algorithms
 
