@@ -9,7 +9,7 @@ The classification training PR allows you to train a classifier suitable for pro
 * inputASName—Input annotation set containing attributes/class
 * instanceType—annotation type to use as instance
 * scaleFeatures—use a feature scaling method for preparation?
-* sequenceSpan—for sequence classifiers only. We'll look at this in the context of  chunking
+* sequenceSpan—for sequence classifiers only--gives the span across which to learn a sequence; for example a sentence is a meaningful sequence of words. More relevant to chunking problems.
 * targetFeature—which feature on the instance annotation indicates the class?
 * trainingAlgorithm—which algorithm to use
 
