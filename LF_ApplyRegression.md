@@ -1,1 +1,10 @@
 # LF_ApplyRegression Processing Resource
+
+The regression application PR allows you to apply a regression model you already learned using the regression training PR. The PR has no init time parameters. Here are the runtime parameters:
+
+* algorithmParameters—At application time, this runtime parameter is a catch-all for various currently undocumented switches that don't warrant their own parameter.
+* dataDirectory—Where is the model that you want to use saved on disk?
+* inputASName—Input annotation set containing attributes
+* instanceType—Annotation type to classify
+* outputASName—Where to put the new classifications. Leave blank to put them on the instance.
+* targetFeature—Which feature to write the classification onto. Leave blank to put it in the feature that was learned at training time.
