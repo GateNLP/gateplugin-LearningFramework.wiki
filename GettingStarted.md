@@ -10,7 +10,7 @@ In the GATE GUI, you can indicate the directory in which you have stored the plu
 
 ## Overview of using the plugin
 
-To get started using machine learning in GATE, you need to decide which type of task you are interested in doing. Are you interested in finding things in the text, such as person names, or names of locations? If so, you are doing a named entity recognition task. If, however, you want to label each sentence, or each document, with some class (positive or negative would be common in sentiment analysis tasks), then you have a classification task. Examples for each task are provided below, but in this section, we'll cover the basic work flow.
+To get started using machine learning in GATE, you need to decide which type of task you are interested in doing. Are you interested in finding things in the text, such as person names, or names of locations? If so, you are doing a named entity recognition task. If, however, you want to label each sentence, or each document, with some class (positive or negative would be common in sentiment analysis tasks), then you have a classification task. If you want to learn a numeric class, for example predicting the star rating assigned by a product reviewer on the basis of the text of their review, then you have a regression task.
 
 The corpus is central to any attempt to apply machine learning. You will need to obtain and prepare a good quality corpus. Ideally your corpus should contain at least thousands of training instances; for simple tasks, some users have been successful with just a few hundred, but a more complex task may require tens or hundreds of thousands to produce a good result.
 
