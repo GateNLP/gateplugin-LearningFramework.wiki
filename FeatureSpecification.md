@@ -14,18 +14,6 @@ This describes a feature that is taken from the instance annotation or from an o
 
 ### `<ATTRIBUTELIST>`
 
-This represents a whole set of features, one set for each annotation. The annotations of the specified type are ordered by offset. The one overlapping with the instance is element "0" in the attribute list, the one before is element "-1", the one after is element "1" and so on. The `<FROM>` and `<TO>` elements give the start and end element indices of how many annotations to use. 
-
-As with the `<ANNOTATION>` specification, if the `<TYPE>` element is missing, or identical to the 
-instance annotation type, then the instance annotation type
-specified in the PR is used. Whichever type is used, the annotations of this type should not overlap among each other. The feature extraction code does not check if annotations are actually strictly forming a sequence in the document! 
-
-* `<FROM>`
-* `<TO>`
-* all the parameters from the `<ATTRIBUTE>` specification
-
-### `<NGRAM>`
-
 
 ### NOTES
 
