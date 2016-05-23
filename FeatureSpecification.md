@@ -18,3 +18,14 @@ This describes a feature that is taken from the instance annotation or from an o
 ### NOTES
 
 "Not creating a feature for an instance": machine learning features are created dynamically as they are encountered. For example, if an `<attribute>` specification specifies a type but the training set contains no annotation of that type that overlaps with any of the instance annotations, then the feature or features from that specification are never created and not in the training set. However if some instances contain an overlapping annotation and others do not, then a feature which is created for one instance is not created for a different instance. In that case, the feature is in the training set but will be treated as a "missing value" in which case what happens exactly depends on the missing value treatment specified for that attribute and on the learning algorithm (because some missing value treatments are not supported by some learning algorithms). The default is in most cases that a missing value is treated like the value zero (0.0). 
+
+## Machine Learning Feature Names
+
+The internal feature names used for machine learning are generated from the annotation type, feature map feature name, attribute specification type, the details specific to an attributelist or ngram attribute and possibly the actual value encoded in a one-of-k fashion. They follow the following scheme:
+
+* The first part is the "attribute name" which is either the annotation type combined with the feature map feature name and separated by "┆" or the value of the `<NAME>` element of the attribute specification. If the feature is taken from the instance the annotation type is empty. If no feature map feature is specified, the feature name is empty. Examples are "Mention┆string", "┆category", "Token┆", or "myCoolFeature1".
+* The "attribute name" is followed by the separator character "╬"
+* This is followed by the attribute specification type: "A" for `<ATTRIBUTE>`, "L" for `<ATTRIBUTELIST>` or "N" for `<NGRAM>`
+* For an attributelist, this is followed by the element number, an integer, if negative it includes the minus character
+* For an ngram, this is followed by the "n" of ngram, e.g. "2" for 2-grams.
+* If this feature represents the one-of-k coding of a nominal value, then this is followed by "═" (this is a different Unicode character than the normal equal sign!) followed by the value. If the value is an ngram with n>1, then the parts of the ngrams are separated by "┋"
