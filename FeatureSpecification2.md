@@ -14,22 +14,40 @@ This describes a feature that is taken from the instance annotation or from an o
 
 ### `<ATTRIBUTELIST>`
 
-This represents a whole set of features, one set for each annotation. The annotations of the specified type are ordered by offset. The one overlapping with the instance is element "0" in the attribute list, the one before is element "-1", the one after is element "1" and so on. The `<FROM>` and `<TO>` elements give the start and end element indices of how many annotations to use. 
+This represents a whole set of features, one set for each annotation. The annotations of the specified type are ordered by offset. The one overlapping with the instance is element "0" in the attribute list, the one before is element "-1", the one after is element "1" and so on. The `<FROM>` and `<TO>` elements give the start and end element indices of how many annotations to use.
 
-As with the `<ANNOTATION>` specification, if the `<TYPE>` element is missing, or identical to the 
+As with the `<ANNOTATION>` specification, if the `<TYPE>` element is missing, or identical to the
 instance annotation type, then the instance annotation type
-specified in the PR is used. Whichever type is used, the annotations of this type should not overlap among each other. The feature extraction code does not check if annotations are actually strictly forming a sequence in the document! 
+specified in the PR is used. Whichever type is used, the annotations of this type should not overlap among each other. The feature extraction code does not check if annotations are actually strictly forming a sequence in the document!
 
-* `<FROM>`
-* `<TO>`
+* `<FROM>` the starting number of the element in the list of annotations to generate features from
+* `<TO>` the ending number of the element in the list of annotations
 * all the parameters from the `<ATTRIBUTE>` specification
 
+The element numbers are zero based and increasing for annotations which start to the right of the
+start offset of the instance annotation and -1 based and decreasing for annotations which start to
+the left of the start offset of the instance annotation.
+
 ### `<NGRAM>`
+
+This creates features for all annotations contained within the span of the instance annotation
+and combines sequences of successive N values into N-grams.
+
+* `<TYPE>` must be present and describes the annotation that is expected to be contained
+within the range of the instance annotation. For example, if the instance annotation is
+"MovieTitle" and the type of the NGRAM specification is "Token", then some feature from
+all the Token annotations contained in a MovieTitle will be combined into N-grams.
+* `<NUMBER>` the N in N-gram, i.e. the number of values from features from successive
+annotations to combine. For example if NUMBER is 2, and "MovieTitle" is
+"Dr. Strangelove or: How I learned to Stop Worrying and Love the Bomb" then tokens
+"How" and "I", "I" and "learned" and all other pairs will be used to combine the feature values.
+If NUMBER is "1", unigrams are used. If this is not specified, "1" is used.
+* `<FEATURE>` the feature to use to get the value for each element of an NGRAM
 
 
 ### NOTES
 
-"Not creating a feature for an instance": machine learning features are created dynamically as they are encountered. For example, if an `<attribute>` specification specifies a type but the training set contains no annotation of that type that overlaps with any of the instance annotations, then the feature or features from that specification are never created and not in the training set. However if some instances contain an overlapping annotation and others do not, then a feature which is created for one instance is not created for a different instance. In that case, the feature is in the training set but will be treated as a "missing value" in which case what happens exactly depends on the missing value treatment specified for that attribute and on the learning algorithm (because some missing value treatments are not supported by some learning algorithms). The default is in most cases that a missing value is treated like the value zero (0.0). 
+"Not creating a feature for an instance": machine learning features are created dynamically as they are encountered. For example, if an `<attribute>` specification specifies a type but the training set contains no annotation of that type that overlaps with any of the instance annotations, then the feature or features from that specification are never created and not in the training set. However if some instances contain an overlapping annotation and others do not, then a feature which is created for one instance is not created for a different instance. In that case, the feature is in the training set but will be treated as a "missing value" in which case what happens exactly depends on the missing value treatment specified for that attribute and on the learning algorithm (because some missing value treatments are not supported by some learning algorithms). The default is in most cases that a missing value is treated like the value zero (0.0).
 
 ## Machine Learning Feature Names
 
