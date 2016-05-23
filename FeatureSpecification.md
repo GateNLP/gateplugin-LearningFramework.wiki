@@ -12,6 +12,12 @@ Nested within the root element there must be 1 or more attribute specification e
 
 This describes a feature that is taken from the instance annotation or from an overlapping annotation of some specified type if the `<TYPE>` element is present. If the `<TYPE>` element is present and is identical to the instance annotation type specified as PR parameter, then the features are taken from the original instance annotation. If the `<TYPE>` element is present and different from the instance annotation type specified for the PR, then the first annotation of that type that overlaps with the instance annotation is used. If there are several such annotations that overlap, the longest is chosen, if there are several of those, a random one is selected. If there is no overlapping annotation, no feature is created for that instance.
 
+Nested elements:
+* `<FEATURE>` the name of the feature to use from source annotation. If this is missing then a boolean feature is created that indicates the presence of the source annotation. Otherwise a feature is created according to the specified datatype.
+* `<DATATYPE>` one of `bool`, `numeric`, `nominal`. This must be specified if a `<FEATURE>` is specified. If `<FEATURE>` is absent, it must be `bool` or absent, in which case `bool` is assumed.
+* `<TYPE>` the annotation type of the annotation to take the feature from. If this is missing then the instance annotation is used, whatever its type. If this type is identical to the instance annotation type, the instance annotation is used and everything is done as if the type were missing. If the type is specified and different from the instance annotation type, the longest annotation of that type that overlaps with the instance annotation is used.
+* `<CODEAS>` one of `one_of_k` or `number`. This is only allowed for nominal features, if absent `one_of_k` is used. `one_of_k` represents every value for an attribute as a different numeric ML feature with a value > 0.0 if that value occurs and 0.0 if it does not occur in an instance. NOTE: currently, the value is always 1.0 if the value occurs in the instance.
+
 ### `<ATTRIBUTELIST>`
 
 
