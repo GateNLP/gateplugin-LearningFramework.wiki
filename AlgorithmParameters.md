@@ -96,7 +96,3 @@ These don't take any parameters.
 &nbsp;a (double)<br>
 &nbsp;b (double)<br>
 &nbsp;nfact (double, optional)<br>
-
-# Weka Classification Algorithms
-
-A number of Weka classification algorithms are included, and parameters supported as specified in the Weka documentation.
