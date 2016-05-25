@@ -1,8 +1,9 @@
 # LF_TrainClassification Processing Resource
 
-The classification training PR allows you to train a classifier suitable for problems such as language identification, genre identification, choosing which type to assign to named entities already located in the text and so forth. The PR has no init time parameters. Here are the runtime parameters:
+The classification training PR allows you to train a classifier suitable for problems such as language identification, genre identification, choosing which type to assign to named entities already located in the text and so forth. The PR has no init time parameters. 
 
-* algorithmJavaClass—advanced—allows user to specify an algorithm on the basis of its Java class name
+Runtime parameters:
+* `algorithmJavaClass` allows user to specify an algorithm on the basis of its Java class name
 * algorithmParameters—parameters influencing the algorithm, documented either in the library's own documentation or on this wiki
 * dataDirectory—Where to save the model
 * featureSpecURL—The xml file containing the feature specification
