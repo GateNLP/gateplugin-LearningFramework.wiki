@@ -16,19 +16,20 @@ These are provided in separate processing resources (PRs), with separate PRs for
 Get started [here](GettingStarted)!
 
 Processing Resources:
-* [[LF_TrainClassification]]
-* [[LF_ApplyClassification]]
-* [[LF_TrainRegression]]
-* [[LF_ApplyRegression]]
-* [[LF_TrainChunking]]
-* [[LF_ApplyChunking]]
-* [[LF_Export]]
-* [[LF_EvaluateClassification]]
-* [[LF_EvaluateRegression]]
+* [[LF_TrainClassification]] train a classification model
+* [[LF_ApplyClassification]] apply a trained classification model
+* [[LF_TrainRegression]] train a regression model
+* [[LF_ApplyRegression]] apply a trained regression model
+* [[LF_TrainChunking]] train a model for sequence tagging / chunking
+* [[LF_ApplyChunking]] apply a trined model for sequence tagging / chunking
+* [[LF_Export]] export a training set to an external file 
+* [[LF_EvaluateClassification]] estimate classification accuracy 
+* [[LF_EvaluateRegression]] estimate regression quality
 
 Other important documentation pages:
 * [[FeatureSpecification]] all about the feature specification file and what it can contain
 * [[FeatureConversion]] more details on how machine learning features are created from the original document annotations
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
+* [[SavedFiles]] the files that get saved as a result of training or exporting
 * [[API]] how to use the LearningFramework classes from Java/Scala/Groovy code
 * [[FAQs]]
