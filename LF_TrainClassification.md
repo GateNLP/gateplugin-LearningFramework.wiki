@@ -72,3 +72,19 @@ Parameters:
 * `-maxDepth` `-m` (Integer) the maximum depth to grow the decision tree to, default is unlimited (0)
 * `-prune` `-b` (Boolean) if false, no pruning is done, default is to do pruning 
 * `-minNumInsts` `-n` (Integer) the minimum number of instances in each node (default is 2)
+
+#### `MALLET_CL_DECISION_TREE`
+
+#### `MALLET_CL_MAX_ENT`
+
+#### `MALLET_CL_NAIVE_BAYES_EM`
+
+#### `MALLET_CL_NAIVE_BAYES`
+
+#### `MALLET_CL_WINNOW`
+
+#### `MALLET_CL_BALANCED_WINNOW`
+
+#### `MALLET_SEQ_CRF`
+
+#### `MALLET_CL_SPECIFY_CLASS`
