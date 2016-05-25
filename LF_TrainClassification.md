@@ -51,3 +51,24 @@ The following indicates to take the features "string", "orth" and "length" from 
 ````
 
 See [[FeatureSpecification]] for more information on the content of the feature specification file. 
+
+## Algorithms and their Parameters
+
+### `LIBSVM_CL`
+
+This uses the LibSVM Support Vector Machine training algorithm (see https://www.csie.ntu.edu.tw/~cjlin/libsvm/).
+
+The algorithm parameters which can be used are exactly identical to what can be used with the command `svm-train`, except that the only allowed values for parameter `-s` are "0" (C-SVC) and "1" (nu-SVC). If no parameters are specified, the defaults used are the same as for the `svm-train` command, except for the `-b` (probability_estimates) parameter which is set to 1 by default.
+
+### Mallet Algorithms
+
+The following algorithms are all from the Mallet Machine Learning Toolkit (see http://mallet.cs.umass.edu/). 
+
+#### `MALLET_CL_45`
+
+This uses the algorithm `cc.mallet.classify.C45Trainer`, see http://mallet.cs.umass.edu/api/cc/mallet/classify/C45Trainer.html
+
+Parameters:
+* `-maxDepth` `-m` (Integer) the maximum depth to grow the decision tree to, default is unlimited (0)
+* `-prune` `-b` (Boolean) if false, no pruning is done, default is to do pruning 
+* `-minNumInsts` `-n` (Integer) the minimum number of instances in each node (default is 2)
