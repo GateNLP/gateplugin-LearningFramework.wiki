@@ -1,5 +1,7 @@
 # Using Weka 
 
+IMPORTANT NOTE: Using Weka is currently only possible on Linux. For OS X or Windows, the steps below may work if some form of linux compatibility is available (e.g. using Cygwin on Windows), but no instructions for how to do this are provided yet.
+
 Weka (http://www.cs.waikato.ac.nz/ml/weka/) is a collection of Machine Learning and other tools, implemented in Java. However Weka cannot be directly integrated in the LearningFramework plugin because its license (GPL) is not compatible with the license of other projects used by the plugin, and with the license of the plugin itself. 
 
 Instead, the use of Weka is possible by running everything related to Weka externally, in a separate process (and separate VM): 
@@ -18,6 +20,24 @@ The following steps are needed to prepare weka-wrapper for use with the Learning
 
 ### Installing weka-wrapper
 
+* Get the latest release of the weka-wrapper: https://github.com/GateNLP/weka-wrapper/releases (Download the file called weka-wrapper-x.y.zip)
+* unzip the zip file somewhere where it will be accessible from the LearningFramework later
+* this creates a directory ````weka-wrapper````
+
 ### Making sure the weka-wrapper commands work
 
-### Telling the LearningFramewor how to run weka-wrapper commands
+From within the directory ````weka-wrapper```, run the command ````./bin/wekaWrapperApply.sh````.
+If this shows the error message "Exception in thread "main" java.lang.RuntimeException: Not exactly two arguments: modelpath, arffheaderfile", weka-wrapper should be ready to use. 
+
+### Telling the LearningFramework how to run weka-wrapper commands
+
+The LearningFramework needs to be able to run the weka-wrapper commands wekaWrapperApply.sh and wekaWrapperTrain.sh in order to use Weka properly. For this the LearningFramework needs to know the 
+location of where weka-wrapper is installed, i.e. the path of the directory (called weka-wrapper by default) which was created when the zip file was extracted during installation. This can be done by setting one
+of the following to the full path to that directory:
+* the environment variable WEKA_WRAPPER_HOME
+* the java property gate.plugin.learningframework.wekawrapper.home
+* the setting wekawrapper.home in a file "weka.yaml" in the data directory used
+
+The setting in weka.yaml takes precedence over the java property which takes precendence of the environment variable. 
+
+If any of these are set to a relative path, then the LearningFramework will try to interpret that as relative to the data directory used. 
