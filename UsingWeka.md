@@ -13,7 +13,7 @@ Instead, the use of Weka is possible by running everything related to Weka exter
 
 The weka-wrapper (https://github.com/GateNLP/weka-wrapper) software is necessary to apply a model or to automatically train a model from inside the LearningFramework.
 
-The following steps are needed to prepare weka-wrapper for use with the LearningFramework:
+The following steps are needed to prepare the weka-wrapper for use with the LearningFramework:
 * Install weka-wrapper
 * Make sure the weka-wrapper commands work on your system
 * Tell the LearningFramework how to run the weka-wrapper commands
