@@ -6,7 +6,7 @@ Weka (http://www.cs.waikato.ac.nz/ml/weka/) is a collection of Machine Learning 
 
 Instead, the use of Weka is possible by running everything related to Weka externally, in a separate process (and separate VM): 
 * For training, the training data can be exported using the [[LF_Export]] PR and choosing the EXPORTER_ARFF_CLASS or EXPORTER_ARFF_REGRESSION exporters. Then, a model can separately be trained using Weka.
-* Alternately, the [[LF_TrainClassification]] or [[LF_TrainRegression]] PRs can be used to automatically export the training data as an ARFF file, and use weka-wrapper (see below) to externally train a model
+* Alternately, the [[LF_TrainClassification]] or [[LF_TrainRegression]] PRs can be used to automatically export the training data as an ARFF file, and use the weka-wrapper (see below) to externally train a model
 * For application, the [[LF_ApplyClassification]] or [[LF_ApplyRegression]] PRs use the weka-wrapper (see below) to start a separate program which accepts data from the PR, classifies it and sends the classification back the the PR.
 
 ## weka-wrapper
