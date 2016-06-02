@@ -132,7 +132,14 @@ Parameters:
 * `-beta` `-b` (Double, default: 2.0)
 * `-nfact` `-n` (Double, default: 0.5)
 
-#### `MALLET_SEQ_CRF`
+#### `MALLET_SEQ_*`
+
+The algorithms with names starting with `MALLET_SEQ_` are all sequence tagging algorithms: these algorithms can make use of the way how instances occur in
+sequence and also of which predections were made for preceding instances.
+
+These algorithms are primarily used for chunking but are included here so
+they can be applied to classification tasks as well. The algorithms and their
+parameters are all documented in [[LF_TrainChunking]].
 
 ### `WEKA_CL_WRAPPER`
 
