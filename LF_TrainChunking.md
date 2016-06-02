@@ -107,6 +107,12 @@ otherwise the CRFTrainerByLabelLikelihood is used.
 
 ### `MALLET_SEQ_CRF_SG`
 
+NOTE: this does not work properly yet!
+
 ### `MALLET_SEQ_CRF_VG`
 
+
+
 ### `MALLET_SEQ_MEMM`
+
+NOTE: this does not work properly yet!
