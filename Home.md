@@ -24,8 +24,8 @@ Processing Resources:
 * [[LF_ApplyRegression]] apply a trained regression model
 * [[LF_TrainChunking]] train a model for sequence tagging / chunking
 * [[LF_ApplyChunking]] apply a trined model for sequence tagging / chunking
-* [[LF_Export]] export a training set to an external file 
-* [[LF_EvaluateClassification]] estimate classification accuracy 
+* [[LF_Export]] export a training set to an external file
+* [[LF_EvaluateClassification]] estimate classification accuracy
 * [[LF_EvaluateRegression]] estimate regression quality
 
 Other important documentation pages:
@@ -34,5 +34,5 @@ Other important documentation pages:
 * [[FeatureConversion]] more details on how machine learning features are created from the original document annotations
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
 * [[SavedFiles]] the files that get saved as a result of training or exporting
-* [[API]] how to use the LearningFramework classes from Java/Scala/Groovy code
+* [[API]] how to use the LearningFramework classes from Java/Scala/Groovy code and examples of how to use it with the [GATE Java Plugin](https://github.com/johann-petrak/gateplugin-Java)
 * [[FAQs]]
