@@ -97,11 +97,11 @@ otherwise the CRFTrainerByLabelLikelihood is used.
    * `as-in`
    * `fully-threequarter`
    * `half`
-   * `order-n`
-* `-ofully` `-f` (boolean): only relevant if `order-n` is specified for `-states`
-* `-orders` `-o` (string): only relevant if `order-n` is specified for `-states`
-* `-addstart` `-a`
-* `-logViterbiPaths` `-v`
+   * `order-n`: Specify the order of the CRF. This will initialize the connections weights from the full training set, the order and connections can be specified using the `-ofully` and `orders` parameters.
+* `-ofully` `-f` (boolean): only relevant if `order-n` is specified for `-states`. Initialize the CRF with all connections, not just the ones seen in the training set.
+* `-orders` `-o` (string, default is "0:1"): only relevant if `order-n` is specified for `-states`. Specify the order of the features for the CRF. This must be a non-empty list of increasing non-negative numbers, separated by colons. Currently only the following lists are supported: 0, 0:1, 0:1:2, 1, 1:2, 2. The highest number in the list specifies the Markof order of the CRF.
+* `-addstart` `-a` (boolean, default: false) If specified will add an explicit start state to the CRF.
+* `-logViterbiPaths` `-v` (integer, default: MAX_INT) after the number of optimization iterations specified, the viterbi paths will be written to a file LF_debug.<it>.viterbi  
 * `-useSparseWeights` `-usw`
 * `-setSomeUnsupportedTrick` `-ssut`
 
