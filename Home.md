@@ -4,7 +4,7 @@
 
 [NOTE: the documentation is still work in progress!!]
 
-The Learning Framework is GATE's most recent machine learning plugin. It's still under active development, and undergoing some flux still, but stable enough to use. It offers a wider variety of more up to date ML algorithms than earlier machine learning plugins, currently supporting various [Mallet]( http://mallet.cs.umass.edu/) classification algorithms, Mallet's CRF implementation and [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/). In addition Weka classification and regression algorithm can be used by running Weka externally using the [weka-wrapper](https://github.com/GateNLP/weka-wrapper) tool (see [Using Weka](UsingWeka)).
+The Learning Framework is GATE's most recent machine learning plugin. It's still under active development, and undergoing some flux still, but stable enough to use. It offers a wider variety of more up to date ML algorithms than earlier machine learning plugins, currently supporting various [Mallet]( http://mallet.cs.umass.edu/) classification algorithms, Mallet's CRF implementation and [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/). In addition Weka classification and regression algorithm can be used by running Weka externally using the [weka-wrapper](https://github.com/GateNLP/weka-wrapper) tool (see [Using Weka](UsingWeka)) and the [SciKit-Learn](http://scikit-learn.org/stable/) learning algorithms can be uses by running SciKit Learn externally using the [sklearn-wrapper](https://github.com/GateNLP/sklearn-wrapper) tool (see [Using SciKit Learn](UsingSklearn)).
 
 It offers broadly the same functionality as the Batch Learning PR, with some differences--in addition to providing a broader range of algorithms, it is likely to be faster to train and apply under most circumstances, export to sparse ARFF format is included, and the interface design is a little different, offering more settings in the form of runtime parameters, and supporting multiple trained models in a more user-friendly way.
 
@@ -30,6 +30,7 @@ Processing Resources:
 
 Other important documentation pages:
 * [[UsingWeka]] all about how to use Weka with the LearningFramework plugin.
+* [[UsingSklearn]] all about how to use SciKit Learn with the LearningFramework plugin.
 * [[FeatureSpecification]] all about the feature specification file and what it can contain
 * [[FeatureConversion]] more details on how machine learning features are created from the original document annotations
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
