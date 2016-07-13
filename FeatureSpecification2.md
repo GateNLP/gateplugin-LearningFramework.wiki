@@ -59,3 +59,10 @@ The internal feature names used for machine learning are generated from the anno
 * For an attributelist, this is followed by the element number, an integer, if negative it includes the minus character
 * For an ngram, this is followed by the "n" of ngram, e.g. "2" for 2-grams.
 * If this feature represents the one-of-k coding of a nominal value, then this is followed by "═" (this is a different Unicode character than the normal equal sign!) followed by the value. If the value is an ngram with n>1, then the parts of the ngrams are separated by "┋"
+
+
+## TODOs
+
+* add information about how LF handles feature values which are not numeric when they should be numeric
+* add information about how LF handles feature values which are lists, maps
+* add information about retrieving the feature value for nominal features represented as one-of-k from another feature.
