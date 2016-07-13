@@ -65,5 +65,5 @@ The internal feature names used for machine learning are generated from the anno
 
 * add information about how LF handles feature values which are not numeric when they should be numeric
 * add information about how LF handles feature values which are lists, maps
-* add information about retrieving the feature value for nominal features represented as one-of-k from another feature (this is e.g. for making use of pre-calculated tfidf stored with a token)
+* add information about retrieving the feature value for nominal features represented as one-of-k from another feature (this is e.g. for making use of pre-calculated tfidf stored with a token). The setting is called "FEATURENAME4VALUE" and only relevant for either NGRAM or for ATTRIBUTE/ATTRIBUTELIST if the type is nominal with one-of-k coding.
 * (maybe add info about retrieving the feature value from a loaded gazetteer object, once this has been implemented, if we implement it. This would mainly help with alternate scoring of ngrams where n is >1).
