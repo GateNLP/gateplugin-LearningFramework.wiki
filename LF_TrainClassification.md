@@ -9,6 +9,7 @@ The classification training PR allows you to train a classifier suitable for pro
 * `featureSpecURL` (URL, no default, required) the XML file describing the features to use, see [[FeatureSpecification]]
 * `inputASName` (String, default is the empty String for the default annotation set) input annotation set containining the instance annotations, the annotations specified in the feature specification and the sequenceSpan annotations, if used.
 * `instanceType` (String, default "Token", required) the annotation type of instance annotations. See [[FeatureConversion]]
+* `instanceWeightFeature` (String, no default, optional) the name of a feature in the instance annotation that contains the instance weight. If this is not specified, no instance weights are collected. If this is specified, then if the feature exists, its value is converted to an instance weight if possible, or an error occurs, if the the feature does not exist, the weight 1.0 is used. This is only relevant for training algorithms that can use instance weights.
 * `scaleFeatures` (Enumeration, default NONE) how to scale features, if at all. Possible values:
   * `NONE` do not do any scaling at all
   * `MEANVARIANCE_ALL_FEATURES` normalize all features to have mean 0 and variance 1. [NOTE: this is not implement properly yet and may change in the future!]. See [[FeatureScaling]]
