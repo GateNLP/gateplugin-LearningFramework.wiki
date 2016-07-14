@@ -8,6 +8,7 @@ The regression training PR allows you to train a classifier suitable for learnin
 * featureSpecURL—The xml file containing the feature specification
 * inputASName—Input annotation set containing attributes/class
 * instanceType—annotation type to use as instance
+* `instanceWeightFeature` (String, no default, optional) the name of a feature in the instance annotation that contains the instance weight. If this is not specified, no instance weights are collected. If this is specified, then if the feature exists, its value is converted to an instance weight if possible, or an error occurs, if the the feature does not exist, the weight 1.0 is used. This is only relevant for training algorithms that can use instance weights.
 * scaleFeatures—use a feature scaling method for preparation?
 * targetFeature—which feature on the instance annotation indicates the class?
 * trainingAlgorithm—which algorithm to use
