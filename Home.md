@@ -31,6 +31,7 @@ Processing Resources:
 Other important documentation pages:
 * [[UsingWeka]] all about how to use Weka with the LearningFramework plugin.
 * [[UsingSklearn]] all about how to use SciKit Learn with the LearningFramework plugin.
+* [[UsingCostCla]] all about how to use CostCla (https://github.com/albahnsen/CostSensitiveClassification) with the LearningFramework plugin
 * [[FeatureSpecification]] all about the feature specification file and what it can contain
 * [[FeatureConversion]] more details on how machine learning features are created from the original document annotations
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
