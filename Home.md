@@ -17,7 +17,21 @@ These are provided in separate processing resources (PRs), with separate PRs for
 
 Get started [here](GettingStarted)!
 
-Processing Resources:
+### Feature Overview
+
+* Supports classification, regression, sequence tagging
+* Supports learning algorithms from: LibSVM, Mallet, Weka (using a wrapper software) and Scikit-Learn (using a wrapper software)
+* Supports various ways of handling missing values
+* Supports coding of nominal values as one-of-k or as "value number"
+* Supports instance weights
+* Supports per-instance classification cost vectors instead of the class label for classification for per-instance cost aware algorithms (however none working yet)
+* Supports limiting attribute lists to only those annotations which are within another containing annotation 
+* Supports using pre-calculated scores for one-of-k coded nominal values, e.g. pre-calculated TF*IDF scores for terms or ngrams (for n-grams with n>1 the final score is calculated as the product of the individual pre-calculcated gram scores)
+* Supports multi-valued annotation features for one-of-k coded nominal attributes: for example if the annotation feature is a List<String>, a dimension / feature is created for each element in the list
+* Supports multi-valied annotation features for numeric attributes: in this case the elements (which must be doubles or must be convertible to doubles) are "spliced" into the final feature vector (e.g. for making use of pre-calculated word embeddings).
+
+
+### Processing Resources:
 * [[LF_TrainClassification]] train a classification model
 * [[LF_ApplyClassification]] apply a trained classification model
 * [[LF_TrainRegression]] train a regression model
@@ -28,7 +42,7 @@ Processing Resources:
 * [[LF_EvaluateClassification]] estimate classification accuracy
 * [[LF_EvaluateRegression]] estimate regression quality
 
-Other important documentation pages:
+### Other important documentation pages:
 * [[UsingWeka]] all about how to use Weka with the LearningFramework plugin.
 * [[UsingSklearn]] all about how to use SciKit Learn with the LearningFramework plugin.
 * [[UsingCostCla]] all about how to use CostCla (https://github.com/albahnsen/CostSensitiveClassification) with the LearningFramework plugin
