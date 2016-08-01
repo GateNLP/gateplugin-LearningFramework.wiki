@@ -24,6 +24,12 @@ for(int index=0; index<nrFeatures; index++) {
 }
 ```
 
+Notes:
+* Sparse FeatureVector objects do not know about the "true" size of the sparse vector.
+* FeatureVector.location(index) returns the location of the index-th dimension if non-zero and -1 for zero (non-stored) locations.
+* FeatureVector.value(index) returns the value of that index, 0.0 if not any non-stored location (irrespective of true size)
+* FeatureVector.valueAtLocation(location) returns the value at that location or throws an exception if location does not exist
+
 ## Targets
 
 We distinguish two tasks: classification and regression: for classification, the target alphabet will be 
