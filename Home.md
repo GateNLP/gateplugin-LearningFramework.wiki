@@ -53,3 +53,4 @@ Get started [here](GettingStarted)!
 * [[SavedFiles]] the files that get saved as a result of training or exporting
 * [[API]] how to use the LearningFramework classes from Java/Scala/Groovy code and examples of how to use it with the [GATE Java Plugin](https://github.com/johann-petrak/gateplugin-Java)
 * [[FAQs]]
+* [[ImplementationNotes]] Development notes and notes on how things are implemented in the LearningFramework
