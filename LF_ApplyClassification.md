@@ -10,3 +10,8 @@ The classification application PR allows you to apply a classifier you already l
 * `sequenceSpan` The annotation type for sequence spans if the classification algorithm is a sequence learning algorithm
 * `serverUrl` (String, no default) if specified, will try to connect to the given URL and use the server there to get the predictions. See [[ServerForApplication]] for details.
 * `targetFeature` Which feature to write the classification onto. Leave blank to put it in the feature that was learned at training time.
+
+## AlgorithmParameters
+
+If a `serverUrl` is specified and thus a HTTP server is used to carry out the classification, the following parameters are supported:
+* `-d` or `-dense`: send the vectors in dense format, default is sparse format
