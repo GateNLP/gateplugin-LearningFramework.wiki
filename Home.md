@@ -51,6 +51,7 @@ Get started [here](GettingStarted)!
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
 * [[VectorValues]] how to use pre-caluclated embeddings and other vector-valued features
 * [[SavedFiles]] the files that get saved as a result of training or exporting
+* [[ServerForApplication]] describes the interaction with a HTTP server for carrying out the application of trained models
 * [[API]] how to use the LearningFramework classes from Java/Scala/Groovy code and examples of how to use it with the [GATE Java Plugin](https://github.com/johann-petrak/gateplugin-Java)
 * [[FAQs]]
 * [[ImplementationNotes]] Development notes and notes on how things are implemented in the LearningFramework
