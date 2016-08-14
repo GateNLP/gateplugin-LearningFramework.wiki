@@ -19,6 +19,7 @@ The request must have the following format and properties:
   * `values`: an array of arrays of numbers where the inner arrays represent the values in each feature vector and the outer array represents the instances
   * `indices`: an array of arrays of integers where the inner arrays represent the locations of the corresponding values within each sparse feature vector. If the `indices` entry is missing, the values are assumed to represent dense vectors
   * `weights`: an array of numbers representing the weights for each instance. If this is missing, then instance weights are not used. Even if this is present, the server may choose to ignore it.
+  * `n`: an integer, giving the total number of dimensions. This is only required if sparse vectors are sent and is used in case the sparse vectors need to get converted to dense vectors.
   
 The response has the following format:
 * `content-type` is `application/json` for OK responses and `text/plain` for all other (error) responses.
