@@ -2,21 +2,33 @@
 
 # GATE Learning Framework Plugin
 
-[NOTE: the documentation is still work in progress!!]
+[NOTE: the documentation is still work in progress! This documentation also usually reflects the very latest development version so the latest released version or the version available in the GATE plugin manager may be slightly different.]
 
-The Learning Framework is GATE's most recent machine learning plugin. It's still under active development, and undergoing some flux still, but stable enough to use. It offers a wider variety of more up to date ML algorithms than earlier machine learning plugins, currently supporting various [Mallet]( http://mallet.cs.umass.edu/) classification algorithms, Mallet's CRF implementation and [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/). In addition Weka classification and regression algorithm can be used by running Weka externally using the [weka-wrapper](https://github.com/GateNLP/weka-wrapper) tool (see [Using Weka](UsingWeka)) or the [SciKit-Learn](http://scikit-learn.org/stable/) learning algorithms can be used by running SciKit Learn externally using the [sklearn-wrapper](https://github.com/GateNLP/sklearn-wrapper) tool (see [Using SciKit Learn](UsingSklearn)) or
-[Keras](https://keras.io/) can be used by running it externally using the 
-[keras-wrapper](https://github.com/GateNLP/keras-wrapper) tool (see [Using Keras](UsingKeras)).
+The Learning Framework is GATE's most recent machine learning plugin. It's still under active development, but stable enough to use. However future versions may introduce changes which may not be backwards compatible (meaning that pipelines may only work with the older versin or saved models may not be compatible between versions)
 
-It offers broadly the same functionality as the Batch Learning PR, with some differences--in addition to providing a broader range of algorithms, it is likely to be faster to train and apply under most circumstances, export to sparse ARFF format is included, and the interface design is a little different, offering more settings in the form of runtime parameters, and supporting multiple trained models in a more user-friendly way.
+It offers a wider variety of more up to date ML algorithms than earlier machine learning plugins, currently the following is supported natively (directly integrated in the plugin code):
+* most [Mallet]( http://mallet.cs.umass.edu/) classification algorithms
+* Mallet's CRF implementation
+* [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/), using the java implementation of the original LibSVM code.
+
+In addition, a growing number of machine learning libraries and tools are integrated using __wrappers__: this means that wrapper software (which needs to be downloaded and installed separately) runs the algorithms for training and application and the LearningFramework communicates with the wrapper software from a different process. This solution is used for two reasons: 1) the license of the machine learning library or tool is not compatible with the license of the LearningFramework (e.g. Weka) and 2) the machine learning tool is written in a different language, e.g. Python (e.g. Keras, SciKit-Learn). 
+
+The following libraries and tools are available in the LearningFramework through a wrapper:
+* [Weka](http://www.cs.waikato.ac.nz/ml/weka/) through the [weka-wrapper](https://github.com/GateNLP/weka-wrapper), see  [Using Weka](UsingWeka)
+* [SciKit-Learn](http://scikit-learn.org/stable/) through the [sklearn-wrapper](https://github.com/GateNLP/sklearn-wrapper), see [Using SciKit Learn](UsingSklearn)
+* [CostSensitiveClassification](http://albahnsen.com/CostSensitiveClassification/index.html) through the [sklearn-wrapper](https://github.com/GateNLP/sklearn-wrapper), see [Using CostCla](UsingCostCla)
+* [Keras](https://keras.io/) through the [keras-wrapper](https://github.com/GateNLP/keras-wrapper), see [Using Keras](UsingKeras)
+
+Finally, the application of a trained model can also be performed via the use of a HTTP model application server. The LearningFramework supports a very simple HTTP protocol for sending feature vectors to the server in JSON format, getting back the model predictions and applying them to the document that is being processed. See [[ServerForApplication]]
 
 The Learning Framework implements different task modes:
-- Classification, which simply assigns a class to each instance annotation. For example, each sentence might be classified as having positive or negative sentiment, each word may get assigned a part-of-speech tag, or a document may be classified as being relevant to some topic or not. With classification, the parts of text are known in advance and assigned one out of several possible class labels.
-- Sequence tagging, also called Chunking, which finds mentions, such as locations or persons, within the text, i.e. the relevant parts of text are not known in advanced but the task is to find them.
-- Regression, which assigns a numerical target, and might be used to rank disambiguation candidates, for example. This is similar to classification in that the relevant parts of text (sentences, words, ...) are known in advance, but instead of a nominal class label, a numeric value is assigned to those parts.
+* Classification, which simply assigns a class to each instance annotation. For example, each sentence might be classified as having positive or negative sentiment, each word may get assigned a part-of-speech tag, or a document may be classified as being relevant to some topic or not. With classification, the parts of text are known in advance and assigned one out of several possible class labels.
+* Sequence tagging, also called Chunking, which finds mentions, such as locations or persons, within the text, i.e. the relevant parts of text are not known in advanced but the task is to find them.
+* Regression, which assigns a numerical target, and might be used to rank disambiguation candidates, for example. This is similar to classification in that the relevant parts of text (sentences, words, ...) are known in advance, but instead of a nominal class label, a numeric value is assigned to those parts.
+* Exporting of training data in various formats, including ARFF, CSV, TSV, MatrixMarket 
+* Evaluation (only for some algorithms)
 
-These are provided in separate processing resources (PRs), with separate PRs for training and application and evaluation plugins for classification and regression. The plugin also includes an export PR, allowing GATE to be used to prepare feature files from textual data that can then be exported and used outside of GATE.
-
+These are provided in separate processing resources (PRs), with separate PRs for training and application and evaluation plugins for classification and regression. 
 Get started [here](GettingStarted)!
 
 ### Feature Overview
