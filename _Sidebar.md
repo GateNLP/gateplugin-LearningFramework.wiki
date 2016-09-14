@@ -11,7 +11,7 @@
 [Evaluate Regression](LF_EvaluateRegression)<br>
 [Saved files](ModeFiles)<br>
 [Feature configuration files](FeatureConfigurationFiles)<br>
-[Application parameters](AlgorithmParameters)<br>
+[Algorithm parameters](AlgorithmParameters)<br>
 [Using Weka](UsingWeka)<br>
 [Tutorial](Tutorial)<br>
 [FAQs](FAQs)<br>
