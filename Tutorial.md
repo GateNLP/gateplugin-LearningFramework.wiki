@@ -1,5 +1,5 @@
 # Tutorial
 
-Slides are available [here](https://gate.ac.uk/sale/talks/gate-course-jun16/module-3-ml/ml.pdf).
+Slides are available [here](https://gate.ac.uk/sale/talks/gate-course-jun16/module-3-ml-barbour/ml.pdf).
 
-Course materials are available [here](https://gate.ac.uk/sale/talks/gate-course-jun16/module-3-ml/module-3-ml.zip).
+Course materials are available [here](https://gate.ac.uk/sale/talks/gate-course-jun16/module-3-ml-barbour/module-3-ml.zip).
