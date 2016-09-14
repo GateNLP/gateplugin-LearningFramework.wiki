@@ -1,4 +1,4 @@
-# Application Parameters
+# Algorithm Parameters
 
 New algorithms are frequently included in the Learning Framework, and we try to support their parameters. This section is a work in progress, but we give some information about the parameters available for you to use.
 
