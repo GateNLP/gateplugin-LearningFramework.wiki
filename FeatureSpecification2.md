@@ -42,8 +42,8 @@ annotations to combine. For example if NUMBER is 2, and "MovieTitle" is
 "Dr. Strangelove or: How I learned to Stop Worrying and Love the Bomb" then tokens
 "How" and "I", "I" and "learned" and all other pairs will be used to combine the feature values.
 If NUMBER is "1", unigrams are used. If this is not specified, "1" is used.
-* `<FEATURE>` the feature to use to get the value for each element of an NGRAM
-
+* `<FEATURE>` the feature to use to get the value for each element of an NGRAM.
+* `<FEATURENAME4VALUE>` the name of a feature which contains the value to assign to each occurrence of a unigram. By default each individual unigram will get the value 1.0 assigned and the final feature for a unigram is the count of how often the unigram occurs within the instance. If this is specified, the value of that feature is used instead of 1.0 for each unigram. For ngrams where n is greater than 1, the value used for each ngram is the product of the value for each unigram before accumulation, and the final feature value is the sum of all ngram values for each of the ngrams that occur in the instance.
 
 ### NOTES
 
