@@ -84,7 +84,7 @@ This uses the algorithm `cc.mallet.classify.C45Trainer`, see http://mallet.cs.um
 
 Parameters:
 * `-maxDepth` `-m` (Integer) the maximum depth to grow the decision tree to, default is unlimited (0)
-* `-prune` `-b` (Boolean) if false, no pruning is done, default is to do pruning
+* `-prune` `-b` (Boolean) this requires an explicit parameter "true" or "false", when "false" is specified pruning is disabled (enabled is the default)
 * `-minNumInsts` `-n` (Integer) the minimum number of instances in each node (default is 2)
 
 #### `MALLET_CL_DECISION_TREE`
