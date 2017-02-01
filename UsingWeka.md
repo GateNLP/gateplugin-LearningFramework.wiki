@@ -6,8 +6,15 @@ Weka (http://www.cs.waikato.ac.nz/ml/weka/) is a collection of Machine Learning 
 
 Instead, the use of Weka is possible by running everything related to Weka externally, in a separate process (and separate VM): 
 * For training, the training data can be exported using the [[LF_Export]] PR and choosing the EXPORTER_ARFF_CLASS or EXPORTER_ARFF_REGRESSION exporters. Then, a model can separately be trained using Weka.
-* Alternately, the [[LF_TrainClassification]] or [[LF_TrainRegression]] PRs can be used to automatically export the training data as an ARFF file, and use the weka-wrapper (see below) to externally train a model
+* Alternately, the [[LF_TrainClassification]] or [[LF_TrainRegression]] PRs can be used to automatically export the training data as an ARFF file, and use the weka-wrapper (see below) to externally train a model. When training is done this way, the `algorithmParameters` parameter must be used to choose the Weka algorithm (see below)
 * For application, the [[LF_ApplyClassification]] or [[LF_ApplyRegression]] PRs use the weka-wrapper (see below) to start a separate program which accepts data from the PR, classifies it and sends the classification back the the PR.
+
+## Choosing the WEKA algorithm for training
+
+If the [[LF_TrainClassification]] or [[LF_TrainRegression]] PR is used to train a WEKA model from the LearningFramework, then the PR parameters should be set as for other learning algorithms. In addition
+the `algorithmParameters` parameter must be set:
+* the first entry in the field must be the full class name (including package name) of the WEKA algorithm to use, e.g. `weka.classifiers.bayes.NaiveBayes`
+* Anything added to the `algorithmParameters` field after the full class name and a space is added as actual parameters to the training command of WEKA. The possible options that can be used here are documented in the WEKA documentation, and also in the WEKA API documentation, e.g. http://weka.sourceforge.net/doc.dev/weka/classifiers/bayes/NaiveBayes.html shows that the option "-K" can be specified to use a kernel density estimator.
 
 ## weka-wrapper
 
