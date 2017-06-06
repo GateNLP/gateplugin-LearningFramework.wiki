@@ -27,7 +27,8 @@ The following steps are needed to prepare the sklearn-wrapper for use with the L
 
 ### Making sure the sklearn-wrapper commands work
 
-From within the directory `sklearn-wrapper`, run the command `./bin/sklearnWrapperApply.sh`.
+From within the directory `sklearn-wrapper`, run the command
+`./bin/sklearnWrapperApply.sh .`
 If this shows the error message "ERROR: No model path", sklearn-wrapper should be ready to use. 
 
 ### Telling the LearningFramework how to run sklearn-wrapper commands
