@@ -45,6 +45,8 @@ The setting in `sklearn.yaml` takes precedence over the java property which take
 
 If any of these are set to a relative path, then the LearningFramework will try to interpret that as relative to the data directory used. 
 
+You should also set the environment variable `SKLEARN_WRAPPER_PYTHON` to indicate the command to run python.
+
 ## Using Exported Files for Training
 
 When the training data is exported using the [[LF_Export]] with the EXPORTER_MATRIXMARKET2_CLASS or EXPORTER_MATRIXMARKET2_REGRESSION exporters, two files are created in the data directory:
