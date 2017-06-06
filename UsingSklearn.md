@@ -16,7 +16,7 @@ The sklearn-wrapper (https://github.com/GateNLP/sklearn-wrapper) software is nec
 The following steps are needed to prepare the sklearn-wrapper for use with the LearningFramework:
 * Install sklearn-wrapper
 * Make sure the sklearn-wrapper commands work on your system
-* Tell the LearningFramework how to run the weka-wrapper commands
+* Tell the LearningFramework how to run the sklearn-wrapper commands
 
 ### Installing weka-wrapper
 
@@ -27,8 +27,10 @@ The following steps are needed to prepare the sklearn-wrapper for use with the L
 
 ### Making sure the sklearn-wrapper commands work
 
-From within the directory `sklearn-wrapper`, run the command
+From within the directory `sklearn-wrapper`, run the command:
+
 `./bin/sklearnWrapperApply.sh .`
+
 If this shows the error message "ERROR: No model path", sklearn-wrapper should be ready to use. 
 
 ### Telling the LearningFramework how to run sklearn-wrapper commands
