@@ -30,7 +30,7 @@ set inputASName to the annotation set where you have your features and class ann
 * Run the application over the training data.
 * Take a look in the folder you specified for the data to be put in. "data.arff" contains your output data. Have a look at this. Does it look how you would expect? It begins with a feature list, which is an expanded version of the feature specification you gave. Then the instances are given, one per line.
  
-![GATE Developer with LF_Export parameters set](https://github.com/GateNLP/gateplugin-LearningFramework/raw/master/doc/Screenshot-GATEDeveloperLFExportParams.png "GATE Developer with LF_Export parameters set")
+[[images/Screenshot-GATEDeveloperLFExportParams.png]]
  
 ## Importing Data into Weka
 
