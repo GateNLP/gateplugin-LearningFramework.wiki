@@ -34,7 +34,7 @@ The following steps are needed to prepare the weka-wrapper for use with the Lear
 ### Making sure the weka-wrapper commands work
 
 From within the directory `weka-wrapper`, run the command `./bin/wekaWrapperApply.sh`.
-If this shows the error message "Exception in thread "main" java.lang.RuntimeException: Not exactly two arguments: modelpath, arffheaderfile", weka-wrapper should be ready to use. 
+If this shows an error message about missing parameters, weka-wrapper should be ready to use. 
 
 ### Telling the LearningFramework how to run weka-wrapper commands
 
