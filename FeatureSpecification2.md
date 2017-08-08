@@ -1,6 +1,8 @@
 # Feature Specification File
 
-The feature specification file is a file that describes how machine learning features should get constructed from the GATE document. Machine learning features are different from the features in a GATE feature map. Roughly, the machine learning features are key/value pairs which are created in a certain way for each machine learning example that should get added to the training set during training time or should get classified during application time. These key/value pairs can be created from the original document text, from features from the feature map of the instance annotation, from features from the feature map of annotations that precede, follow or overlap with the instance annotation and various other ways. The feature specification file describes most of how this is done, while the instance annotation parameter in the PR describes which annotation is used to start with.
+The feature specification file is a file that describes how machine learning features should get constructed from the GATE document. Machine learning features are different from the features in a GATE feature map. Roughly, the machine learning features are key/value pairs which are created in a certain way for each machine learning example that should get added to the training set during training time or should get classified during application time. These key/value pairs can be created from the original document text, from features from the feature map of the instance annotation, from features from the feature map of annotations that precede, follow or overlap with the instance annotation and various other ways. The feature specification file describes most of how this is done, while the instance annotation parameter in the PR describes which annotation is used to start with (see more about this below).
+
+In addition to the examples in this page, example feature specification files for the two task types are included in the [tutorial](Tutorial).
 
 ## XML representation of the Feature Specification File
 
@@ -11,6 +13,30 @@ Nested within the root element there must be 1 or more attribute specification e
 ### `<ATTRIBUTE>`
 
 This describes a feature that is taken from the instance annotation or from an overlapping annotation of some specified type if the `<TYPE>` element is present. If the `<TYPE>` element is present and is identical to the instance annotation type specified as PR parameter, then the features are taken from the original instance annotation. If the `<TYPE>` element is present and different from the instance annotation type specified for the PR, then the first annotation of that type that overlaps with the instance annotation is used. If there are several such annotations that overlap, the longest is chosen, if there are several of those, a random one is selected. If there is no overlapping annotation, no feature is created for that instance.
+
+The instance annotation type specified as a runtime parameter identifies the span where an instance is located
+in the text, then features are extracted from annotations that are within that span and correspond to any of the attribute specifications, potentially including the instance annotation itself.
+
+The `ATTRIBUTE` element can have the following nested elements (see below for a more detailed explanation of some of these):
+* `TYPE` (optional) the annotation type of annotations to get the feature from; if missing, the instance annotation is used
+* `FEATURE` (optional) the feature name, if missing, the presence of an annotation is indicated by a boolean feature
+* `DATATYPE` (required) the data type, one of `nominal`, `numeric`, `boolean`/`bool`. If `FEATURE` is missing, then the datatype must be `boolean` or can be missing to indicate `boolean`
+* `NAME` the attribute name to use internally. The LF usually provides a useful default, but this can be used to make information about trained models (decision trees, feature weights etc) more readable
+* `CODEAS` (optional) the way how the value of the attribute should get encoded. This is only relevant for non-numeric features and must be one of `one_of_k` or `number`. Non-nominal is always encoded as a number, the default for nominal is `one_of_k`.
+* `MISSINGVALUETREATMENT` (optional) how to handle situations where the value of the attribute is null or there is no annotation from which to take the value. One of `keep`, `zero_value`, or `special_value`. The default for nominal values encoded as `one_of_k` is `keep`, for boolean values is `zero_value` (identical to false) and for all other data types is `special_value`. 
+* `LISTSEP` (optional) a list separator string to use for nominal values which contain a string representing a list. In this case each element in the list is used as a separate indicator feature (a feature is generated for each element in the list and set to 1.0)
+
+Note that if the datatype is `nominal` and the coding is `one_of_k` then if the value of a feature is an array, an indicator feature for each element of the array is generated, if the value of a feature is a map than an indicator feature for each key/value combination in the map is generated.
+
+If the datatype is `numeric` the LF makes an attempt to convert any scalar type to a number, e.g. Boolean values are converted as expected and a String is converted to a number, if possible (if not possible, 0.0 is used). If the value is an array of doubles or an Iterable, then each element is converted to its own feature and "spliced" into the final feature vector. 
+
+Here is an example of an attribute specification, in which the value of the feature "string" of annotations of type "Token" is used:
+
+    <ATTRIBUTE>
+    <TYPE>Token</TYPE>
+    <FEATURE>string</FEATURE>
+    <DATATYPE>nominal</DATATYPE>
+    </ATTRIBUTE>
 
 ### `<ATTRIBUTELIST>`
 
