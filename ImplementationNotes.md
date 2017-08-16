@@ -1,6 +1,8 @@
 # Implementation / Development Notes
 
-## Overview over classification and sequence tagging
+## Overview of classification and sequence tagging
+
+### Training
 
 Needed:
 * Feature specification and data directory
@@ -27,6 +29,14 @@ Problems/TODO:
   For this, we need to export a temporary file, then export the header, then append the data to the header
   (unless weka supports some other format where the header/metadata can be separate from the data)
 * If we always separate exporting from training, even with internal algorithms, we may get a cleaner implementation for experimenting. 
+
+### Application
+
+Main steps:
+* create the engine from the saved model files
+* for each document, call engine.classify and pass on the instances, sequences etc. This creates a sequence of classification objects which are used to actually modify the document (either create new annotations or put the class on the existing instance annotation)
+* for some engines, engine.classify really sends a representation of the instances to a process or server and gets back the classification from there
+
 
 ## Feature vectors
 
