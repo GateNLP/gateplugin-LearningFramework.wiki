@@ -8,6 +8,8 @@ The main abstractions in the code are:
 * [[ModelApplication|Implementation_ModelApplication]]
 * [[CorpusRepresentation | Implementation_CorpusRepresentation]]
 * [[FeatureSpecification and related|Implementation_FeatureSpecification]]
+* [[Exporter | Implementation_Exporter]]
+* [[CorpusExporter | Implementation_CorpusExporter]]
 
 
 ### Training
