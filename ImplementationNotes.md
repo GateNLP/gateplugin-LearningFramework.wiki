@@ -33,7 +33,7 @@ Problems/TODO:
 ### Application
 
 Main steps:
-* create the engine from the saved model files
+* (re)create the engine from the saved model files. As part of this, also recreate the corpus representation (in most cases this is a Mallet corpus representation which includes our own subclass of Pipe, which allows us to preserve all we need to convert annotations to features/attributes)
 * for each document, call engine.classify and pass on the instances, sequences etc. This creates a sequence of classification objects which are used to actually modify the document (either create new annotations or put the class on the existing instance annotation)
 * for some engines, engine.classify really sends a representation of the instances to a process or server and gets back the classification from there
 
