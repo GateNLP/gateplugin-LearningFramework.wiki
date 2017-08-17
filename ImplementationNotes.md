@@ -2,6 +2,12 @@
 
 ## Overview of classification and sequence tagging
 
+The main abstractions in the code are:
+* [[Engine|Implementation_Engine Engine]]
+* [[CorpusRepresentation | Implementation_CorpusRepresentation]]
+* [[FeatureSpecification and related|Implementation_FeatureSpecification]]
+
+
 ### Training
 
 Needed:
