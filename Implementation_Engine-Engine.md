@@ -14,4 +14,5 @@ Internal working:
 * creating an engine using one of the static factory methods first creates the proper instance of some Engine subclass, then passes control to a method that does the engine-specific initialisation:
   * `initWhenCreating` is run when an engine is created from scratch (for training)
   * `initWhenLoading` is run when an engine is restored from the data directory. 
-  * `loadAndSetCorpusRepresentation` takes care of properly restoring/initialising the corpus representation as part of the initWhenLoading method. TODO: can we merge this into initWhenLoading???
+  * `loadAndSetCorpusRepresentation` takes care of properly restoring/initialising the corpus representation as part of the initWhenLoading method. This may be a null function if the engine's classify method does not use a corpus representation
+  * `loadModel` takes care of properly restoring/loading the model. This may be a null function if the engine's classify method does not actually rely on a loaded model (e.g. because a server is used)
