@@ -11,8 +11,10 @@ Main functions:
 * applying a model: the method `applyModel(AnnotationSet, AnnotationSet, AnnotationSet, String)` applies the model to instance annotations and returns a list of [[ModelApplication|Implementation_ModelApplication]] instances which describe how to change annotations in a GATE document based on the model predictions. 
 
 Internal working:
-* creating an engine using one of the static factory methods first creates the proper instance of some Engine subclass, then passes control to a method that does the engine-specific initialisation:
+* creating an engine using the createEngine method passes on control to the following engine-specific methods:
   * `initWhenCreating` is run when an engine is created from scratch (for training)
-  * `initWhenLoading` is run when an engine is restored from the data directory. 
+  * `initializeAlgorithm` which is responsible to prepare and instantiate the ML algorithm, if necessary
+* creating an engine using the loadEngine method passes on control to the following engine-specific methods:
+  * `initWhenLoading` is run when an engine is restored from the data directory
   * `loadAndSetCorpusRepresentation` takes care of properly restoring/initialising the corpus representation as part of the initWhenLoading method. This may be a null function if the engine's classify method does not use a corpus representation
   * `loadModel` takes care of properly restoring/loading the model. This may be a null function if the engine's classify method does not actually rely on a loaded model (e.g. because a server is used)
