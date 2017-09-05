@@ -1,3 +1,11 @@
+# How to evaluate trained models
+
+TODO: update, include pointers to
+* [Evaluate Classification PR](LF_EvaluateClassification)
+* [Evaluate Regression PR](LF_EvaluateRegression)
+* Describe how to evaluate Chunking using QA or the evaluation plugin (https://github.com/johann-petrak/gateplugin-Evaluation)
+
+
 Evaluation is an essential part of machine learning work. It is vital to know how well your system performs, and this cannot be discerned from simply looking at a few documents. Performance statistics should be generated over a corpus large enough to give an indicator of the likely success of the approach in an application context.
 
 Evaluation modes integrated in the PRs include both hold-out and cross-validation, and runtime parameters allow you to specify the number of folds for cross-validation, or the percentage to hold out for hold out evaluation. To perform evaluation, select the relevant mode.

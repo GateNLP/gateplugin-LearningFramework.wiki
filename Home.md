@@ -40,7 +40,7 @@ Get started [here](GettingStarted)!
 * Supports instance weights
 * Supports per-instance classification cost vectors instead of the class label for classification for per-instance cost aware algorithms (however none working yet)
 * Supports limiting attribute lists to only those annotations which are within another containing annotation 
-* Supports using pre-calculated scores for one-of-k coded nominal values, e.g. pre-calculated TF*IDF scores for terms or ngrams (for n-grams with n>1 the final score is calculated as the product of the individual pre-calculcated gram scores)
+* Supports using pre-calculated scores for one-of-k coded nominal values, e.g. pre-calculated TF\*IDF scores for terms or ngrams (for n-grams with n>1 the final score is calculated as the product of the individual pre-calculcated gram scores)
 * Supports multi-valued annotation features for one-of-k coded nominal attributes: for example if the annotation feature is a List<String>, a dimension / feature is created for each element in the list
 * Supports multi-valied annotation features for numeric attributes: in this case the elements (which must be doubles or must be convertible to doubles) are "spliced" into the final feature vector (e.g. for making use of pre-calculated word embeddings).
 
@@ -62,8 +62,8 @@ Get started [here](GettingStarted)!
 * [[UsingCostCla]] all about how to use CostCla (https://github.com/albahnsen/CostSensitiveClassification) with the LearningFramework plugin
 * [[UsingKeras]] all about how to use Keras (https://keras.io/, a Deep Learning framework built on top of 
 [TensorFlow](https://www.tensorflow.org/) and [Theano](http://deeplearning.net/software/theano/) with the LearningFramework plugin
-* [[FeatureSpecification]] all about the feature specification file and what it can contain
-* [[FeatureConversion]] more details on how machine learning features are created from the original document annotations
+* [[FeatureSpecification]] all about the feature specification file and what it can contain as well as how machine learning features
+  are created from the original document annotations
 * [[AlgorithmParameters]] some general notes about algorithm parameters. Most parameters are documented with the wiki page about the PR where they can be used
 * [[VectorValues]] how to use pre-caluclated embeddings and other vector-valued features
 * [[SavedFiles]] the files that get saved as a result of training or exporting
