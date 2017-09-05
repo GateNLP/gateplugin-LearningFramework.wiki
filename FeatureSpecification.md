@@ -108,3 +108,4 @@ The internal feature names used for machine learning are generated from the anno
 * For an attributelist, this is followed by the element number, an integer, if negative it includes the minus character
 * For an ngram, this is followed by the "n" of ngram, e.g. "2" for 2-grams.
 * If this feature represents the one-of-k coding of a nominal value, then this is followed by "═" (this is a different Unicode character than the normal equal sign!) followed by the value. If the value is an ngram with n>1, then the parts of the ngrams are separated by "┋"
+* If this attribute represents a special value like a START or STOP symbol, the structure of the attribute name is the same as for a `one-of-k` coded nominal value, but the value is the String that represents the special value, e.g."╔START╗".
