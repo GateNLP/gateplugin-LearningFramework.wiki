@@ -10,7 +10,7 @@
 [Evaluate Classification](LF_EvaluateClassification)<br>
 [Evaluate Regression](LF_EvaluateRegression)<br>
 [Saved files](ModeFiles)<br>
-[Feature configuration files](FeatureConfigurationFiles)<br>
+[Feature Specification](FeatureSpecification)<br>
 [Algorithm parameters](AlgorithmParameters)<br>
 [Using Weka](UsingWeka)<br>
 [Tutorial](Tutorial)<br>
