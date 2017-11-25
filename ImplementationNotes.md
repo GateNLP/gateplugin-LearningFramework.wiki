@@ -20,10 +20,18 @@ Needed:
 * If the algorithm is sequence tagging algorithm, the sequence annotation
 
 Main steps:
-* if we have a sequence tagging algorithm, use the MalletSeq representation, otherwise MalletTarget
-* create the engine for the algorithm selected, passing on the corpus representation
-* for each document, send all instance (and sequence) annotations to the corpus representation
+* if we have a known sequence tagging algorithm (currently Mallet seq only) check that the SequenceSpan type is specified, otherwise that it is not specified
+* Read the feature specification
+* create the engine for the algorithm selected using `Engine.createEngine(algorithm,parms,featureInfo,targetType,dataDirectory)
+* get the corpus representation from the engine
+* for each document
+  * (add the internal class feature)
+  * send all instance (and sequence) annotations to the corpus representation
+  * TODO: this will change so that the annotations get sent to the engine instead!
 * finish processing of the data (call corpus representation finish method): for any re-scaling etc
+  * TODO: put this on the engine
+  * gather information to get saved in the info file (which is part of the engine)
+  * call `engine.saveEngine(datadir)` (TODO: engine already knows directory, could make parm-less)
 * call the engine.trainModel method
   * for some engines, this means that the in-memory representation will first get exported to run an external command for training
 
