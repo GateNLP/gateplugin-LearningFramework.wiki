@@ -116,11 +116,12 @@ Within the EMBEDDINGS block the following settings are possible:
   the dimensions will get determined from there.
 * FILE: the path to an embeddings file containing pre-calculated emebddings in word2vec text,
   gzip-compressed or uncompressed. 
-* TRAIN: how to train/use embeddings, must be one of "yes", "no" or "mapping":
+* TRAIN: how to train/use embeddings, must be one of "yes", "no", "onehot" or "mapping":
   * yes: the embeddings are updated during training. If a FILE is specified, the initial embeddings are taken from there, otherwise the embeddings are initialized randomly. 
   * no: the embeddings are left unchanged during training. This makes really only sense if FILE is specified to use pre-trained embeddings
   * mapping: a dense layer is used to train a mapping from the existing pretrained embeddings to a new vector
     of the same size. This makes only sense if FILE is also specified. 
+  * onehot: instead of embeddings, as many input units as there are values are used. The weights connecting these units to the hidden layer are trained.
 
 
 ### NOTES
