@@ -12,10 +12,10 @@ Currently we have the following fundamentally different learning problems:
 
 Each feature vector is a fixed-length (for all instances in the data) list where each list element is a "feature".
 The following kinds of features are possible
-a. numeric
-b. boolean
-c. nominal (see below for how to deal with the encoding of nominal values)
-d. ngram: this is a sequence of nominal values
+* numeric
+* boolean
+* nominal (see below for how to deal with the encoding of nominal values)
+* ngram: this is a sequence of nominal values
 
 ## Sequences
 
