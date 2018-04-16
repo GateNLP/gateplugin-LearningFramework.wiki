@@ -31,4 +31,24 @@ When training:
   * invokes the engine-specific `saveModel(dir)` class, in this case, this does nothing since the model gets saved by the scripts we call
   * invokes the engine-specific `saveCorpusRepresentation(dir)` class, which in this case does nothing, since the corpus representation is already out-of-memory and stored to a file
 
-  
+When applying a model:
+* call `engine.loadEngine(datadir, parms)` -- this static method in turn runs:
+  * load the Info 
+  * load the FeatureInfo
+  * create a new instance of the Engine class (which is stored in the Info)
+  * Set the info in the new instance
+  * call the engine's `initWhenLoading(dir, parms)` method. This is NOT overridden by the EngineDVFileJson class and calls:
+    * the engine-specific `loadModel(dir, parms)` class which is overriden: 
+      * runs `loadAndSetCorpusRepresentation(dir)` (NOTE: this is duplicate but non-harming duplicate see below)
+      * if not already there, copies the wrapper software
+      * builds the command for running the application script (similar to train script, just different name)
+      * starts the script to communicate with
+    * runs the engining specific `loadAndSetCorpusRepresentation(dir)` method
+    * creates the algorithm instance
+    * calls the engine's `initializeAlgorithm(algorithm, parms)` method -- overriden but does nothing
+* processes all the documents, calling `engine.applyModel(...)`. This is overriden to, for each instance in the document:
+  * convert the annotation to json
+  * send the json to the process
+  * get back the json from the process
+  * convert what we get back to model application instances and collect them
+  * return all the model application instances
