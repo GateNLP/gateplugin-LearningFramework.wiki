@@ -10,6 +10,12 @@ This page describes the inner workings of class `EngineDVFileJson` which impleme
 But for now, we simply call the train.sh and apply.sh scripts which in turn set up everything to 
 run the actual wrapper's python script using the proper python command.
 
+## Other TODOs
+
+* make sure the wrapper config (wrappername.yaml) in the datadir is properly used, including for finding
+  the proper python and for running the shell script using the proper shell 
+* make sure the wrapper info (wrapperInfo.yaml) in the wrapper directory is properly used
+
 
 ## Protocol of use
 
