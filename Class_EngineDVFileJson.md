@@ -2,6 +2,15 @@
 
 This page describes the inner workings of class `EngineDVFileJson` which implements the engine for using external algorithms with dense vectors represented in JSON format (and handled out-of-memory).
 
+## Plan for how to change this later
+
+* decide what the best way is to invoke the scripts on both Linux and Windows (and Mac) and implement
+* May need to be intelligent about finding python
+
+But for now, we simply call the train.sh and apply.sh scripts which in turn set up everything to 
+run the actual wrapper's python script using the proper python command.
+
+
 ## Protocol of use
 
 Currently (as of 2018-04-16), the invocation protocol for engines is a bit complex. The required protocol depends on the situation the engine gets used in (training versus application).
