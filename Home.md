@@ -5,5 +5,7 @@
 This is the start page of the developer documentation for the GATE LearningFramework plugin.
 
 The following pages are currently available:
-* TBD
+* [[Class_EngineDVFileJson]] - Implementation of the base class for all engines that
+  convert instances to dense json representation like, for example, the PytorchWrapper
+* 
 
