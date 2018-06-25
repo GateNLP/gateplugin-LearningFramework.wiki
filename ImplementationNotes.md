@@ -1,6 +1,6 @@
 # Implementation / Development Notes
 
-## Overview of classification and sequence tagging
+## Overview of classification/regression and sequence tagging
 
 The main abstractions in the code are:
 * [[Engine|Implementation_Engine Engine]]
@@ -16,7 +16,7 @@ The main abstractions in the code are:
 
 Needed:
 * Feature specification and data directory
-* Instance annotations
+* Instance annotations, optional additional annotations specified in the feature specification
 * If the algorithm is sequence tagging algorithm, the sequence annotation
 
 Main steps:
@@ -25,28 +25,23 @@ Main steps:
 * create the engine for the algorithm selected using `Engine.createEngine(algorithm,parms,featureInfo,targetType,dataDirectory)
 * get the corpus representation from the engine
 * for each document
-  * (add the internal class feature)
-  * send all instance (and sequence) annotations to the corpus representation
-  * TODO: this will change so that the annotations get sent to the engine instead!
+  * (add the internal class feature, if we have classification and if necessary)
+  * send all instance (and sequence) annotations to the corpus representation (corpusRepresentation.add)
+  * TODO: this should change so that the annotations get sent to the engine instead in order to allow for more complex learning strategies
 * finish processing of the data (call corpus representation finish method): for any re-scaling etc
-  * TODO: put this on the engine
-  * gather information to get saved in the info file (which is part of the engine)
+  * however, for dense OOM representations, the scaling is delegated to the wrapper that converts the
+    original representation to numeric representation
+  * TODO: put this on the engine so that the processing can be properly delegated
+  * gather information to get saved in the info file (the info data is part of the engine)
   * call `engine.saveEngine(datadir)` (TODO: engine already knows directory, could make parm-less)
 * call the engine.trainModel method
-  * for some engines, this means that the in-memory representation will first get exported to run an external command for training
+  * for some engines, this means that the in-memory representation will first get exported to run an external command for training, others use the prepared in-memory representation or the prepared on-disk file
 
-For sequence tagging training and regression, the main steps are mostly the same. 
-
-Problems/TODO:
-* instances are always stored in memory which is not feasible for very large corpora
-* it should be possible to instead immediately write instances out to a file
-* the finish method would then have to re-read and re-write that file somehow
-* the train method would then have to re-read that file one or more times
-* ??? how to decide when to use out-of-core and when the use in-memory??? For all external algorithms, we always need to export anyway, so we could always use out-of-core from the start. For non-external algorithms, out-of-core is usually not useful?
-* To export for e.g. Weka, we would need to know the header of the arff file first which is not possible
-  For this, we need to export a temporary file, then export the header, then append the data to the header
-  (unless weka supports some other format where the header/metadata can be separate from the data)
-* If we always separate exporting from training, even with internal algorithms, we may get a cleaner implementation for experimenting. 
+The main steps are almost the same for sequence tagging, classification or regression:
+* if the problem is chunking, a seq-encoder must be specified
+* if an algorithm is a sequence-tagging algorithm:
+  * a sequence span annotation type is needed so sequences can be created  
+  * if the problem is classification
 
 ### Application
 
@@ -114,3 +109,11 @@ double[] costs = ntwc.getCosts();
 ## Dense Feature Vectors and Instances
 
 TBD
+
+Problems/TODO:
+* instances are always stored in memory which is not feasible for very large corpora (except for wrappers to dense NN-learning at the moment)
+* To support OOM export for e.g. Weka, we would need to know the header of the arff file first which is not possible
+  For this, we need to export a temporary file, then export the header, then append the data to the header
+  (unless weka supports some other format where the header/metadata can be separate from the data)
+* If we always separate exporting from training, even with internal algorithms, we may get a cleaner implementation for experimenting. 
+
