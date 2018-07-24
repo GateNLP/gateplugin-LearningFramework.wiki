@@ -35,6 +35,7 @@ When training:
   * updates the info 
   * copies the whole wrapper software unless already there (based on `WRAPPER_NAME`)
   * creates the command to invoke the training script, also using the settings in the config file `WRAPPER_NAME.yaml` which is treated as a key/value map
+  * See section "Script Invocation" below
   * this optionally uses settings `shellcmd` and `shellparms` for running the shell script
   * TODO: this should also allow to configure the python path and python location
   * before running the command, sets environment variable `WRAPPER_HOME` which is a subdirectory of the data directory.
@@ -57,6 +58,7 @@ When applying a model:
       * runs `loadAndSetCorpusRepresentation(dir)` (NOTE: this is duplicate but non-harming duplicate see below)
       * if not already there, copies the wrapper software
       * builds the command for running the application script (similar to train script, just different name)
+      * See section "Script Invocation" below
       * starts the script to communicate with
     * runs the engining specific `loadAndSetCorpusRepresentation(dir)` method
     * creates the algorithm instance
@@ -67,3 +69,20 @@ When applying a model:
   * get back the json from the process
   * convert what we get back to model application instances and collect them
   * return all the model application instances
+
+## Script Invocation
+
+For training, the command we currently build consists of the following components:
+* The script name within the main wrapper directory (e.g. FileJsonPytorch) which is "train." plus the OS-specific extension, e.g. "train.sh"
+* the absolute path of the meta file 
+* the absolute path of the model file (prefix)
+* plus any optional algorithm parameters
+
+The script is then supposed to do the following:
+* find the proper python command 
+* find the location of the python file to use for training (train.py in the library root directory)
+* invoke the training script using the python interpreter found, passing the following parameters
+  * the full path (prefix) to the model file to create
+  * the full path of the meta file
+  * the full path to the model directory (NOTE: this could be derived from the meta file)
+  * plus any optional algorithm parameters
