@@ -72,6 +72,8 @@ When applying a model:
 
 ## Script Invocation
 
+### Training 
+
 For training, the command we currently build consists of the following components:
 * The script name within the main wrapper directory (e.g. FileJsonPytorch) which is "train." plus the OS-specific extension, e.g. "train.sh"
 * the absolute path of the meta file 
@@ -81,8 +83,11 @@ For training, the command we currently build consists of the following component
 The script is then supposed to do the following:
 * find the proper python command 
 * find the location of the python file to use for training (train.py in the library root directory)
+* setup environment variable PYTHONPATH to include the libraries
 * invoke the training script using the python interpreter found, passing the following parameters
-  * the full path (prefix) to the model file to create
   * the full path of the meta file
-  * the full path to the model directory (NOTE: this could be derived from the meta file)
+  * the model file (prefix)
   * plus any optional algorithm parameters
+
+### Application
+
