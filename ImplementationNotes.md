@@ -4,6 +4,7 @@
 
 The main abstractions in the code are:
 * [[Engine|Engine]]
+  * For DNNs [[Class EngineDVFileJson and related|Class_EngineDVFileJson]]
 * [[Algorithm|Algorithm]]
 * [[ModelApplication|ModelApplication]]
 * [[CorpusRepresentation | CorpusRepresentation]]
