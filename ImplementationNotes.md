@@ -3,13 +3,13 @@
 ## Overview of classification/regression and sequence tagging
 
 The main abstractions in the code are:
-* [[Engine|Implementation_Engine Engine]]
-* [[Algorithm|Implementation_Algorithm]]
-* [[ModelApplication|Implementation_ModelApplication]]
-* [[CorpusRepresentation | Implementation_CorpusRepresentation]]
-* [[FeatureSpecification and related|Implementation_FeatureSpecification]]
-* [[Exporter | Implementation_Exporter]]
-* [[CorpusExporter | Implementation_CorpusExporter]]
+* [[Engine|Engine]]
+* [[Algorithm|Algorithm]]
+* [[ModelApplication|ModelApplication]]
+* [[CorpusRepresentation | CorpusRepresentation]]
+* [[FeatureSpecification and related|FeatureSpecification]]
+* [[Exporter |Exporter]]
+* [[CorpusExporter |CorpusExporter]]
 
 
 ### Training
