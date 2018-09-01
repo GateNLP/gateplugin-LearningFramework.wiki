@@ -47,5 +47,6 @@ The backend sends back a map with the following keys and values:
 * "status": either "ok" or something else if error
 * "error": only if error, value is the exception
 * "output": a single label (classification) or a list of labels (sequence tagging)
-* "scores": a list of nclasses values (classification) or a list of lists with nclasses values (sequence tagging)
-* "labes": an array of the labels in the order of their indices (same order as the scores)
+* "conf": a single confidence value (classification) or a list of confidence values (sequence tagging)
+* "dist": a list of nclasses values (classification) or a list of lists with nclasses values (sequence tagging)
+* "labels": an array of the labels in the order of their indices (same order as the scores)
