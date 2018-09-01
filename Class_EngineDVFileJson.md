@@ -91,3 +91,7 @@ The script is then supposed to do the following:
 
 ### Application
 
+For application, the apply.sh script is invoked which in turn runs the backend library's append.py program.
+The program reads instances from standard input and writes back the result of applying the model.
+
+The JSON [EngineDVFileJson Interchange Format](EgineDVFileJson_InterchangeFormat) is documented separately.
