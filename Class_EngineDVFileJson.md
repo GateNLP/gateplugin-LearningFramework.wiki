@@ -72,6 +72,13 @@ When applying a model:
 
 ## Script Invocation
 
+Both the training and application scripts get invoked in the following way:
+* depending on OS, the train.sh/train.cmd or apply.sh/appply.cmd script gets run
+* if there is a wrapper config file, that defines "shellcmd" and optionally "shellparms", this program and options get used to invoke the script
+* the environment variable `WRAPPER_HOME` is set to the wrapper-specific directory
+* the environment variable `GATE_LF_DATA_DIR` is set to the data directory that contains the data and model (this is the parent of `WRAPPER_HOME`)
+* the environment variable `PYTHON_BIN` is set to whatever is defined in the wrapper config file as `PYTHON_BIN` or to some default determined by the engine (currently, just "python" on Linux and `C:\Users\johann\Miniconda3\python.exe` on Windows. 
+
 ### Training 
 
 For training, the command we currently build consists of the following components:
